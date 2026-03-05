@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière – Fine Dining Experience</title>
+    <meta name="description"
+        content="Lumière is a luxury fine dining restaurant offering exquisite cuisine, crafted with the finest ingredients. Reserve your table today." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Three.js for 3D scene -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">Lumière</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#menu" class="nav-link">Menu</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#reservation" class="nav-link">Reserve</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="btn-reserve" id="navReserveBtn"
+            onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Book a Table</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tagline" id="heroTagline">Est. 2010 · Fine Dining</p>
+            <h1 class="hero-title" id="heroTitle">An Experience<br /><em>Beyond Taste</em></h1>
+            <p class="hero-subtitle" id="heroSub">Where every dish tells a story. Crafted with passion,<br />served with
+                elegance, remembered forever.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="heroMenuBtn"
+                    onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+                <button class="btn-outline" id="heroReserveBtn"
+                    onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve a
+                    Table</button>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>Scroll to discover</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== STATS STRIP ===== -->
+    <section class="stats-strip">
+        <div class="stat-item">
+            <span class="stat-number" data-target="15">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Years of Excellence</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="120">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Signature Dishes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="50000">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Happy Guests</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="3">0</span><span class="stat-suffix"></span>
+            <span class="stat-label">Michelin Stars</span>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about" id="about">
+        <div class="about-inner container">
+            <div class="about-text">
+                <p class="section-label">Our Story</p>
+                <h2 class="section-title">Crafting Moments<br />Since <em>2010</em></h2>
+                <p class="about-desc">At Lumière, we believe dining is an art form. Our award-winning chefs source the
+                    finest seasonal ingredients from local farms and global markets to craft dishes that spark emotion,
+                    ignite conversation, and leave lasting impressions.</p>
+                <p class="about-desc">Nestled in the heart of the city, our dining room is a sanctuary of warmth and
+                    elegance — where celebrations become unforgettable and ordinary evenings transform into
+                    extraordinary memories.</p>
+                <div class="about-badges">
+                    <div class="badge">🌟 Michelin Starred</div>
+                    <div class="badge">🥗 Farm to Table</div>
+                    <div class="badge">🍷 Award-Winning Sommelier</div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-img-wrap">
+                    <img src="hero.png" alt="Restaurant Interior" class="about-img" id="aboutImg" />
+                    <div class="about-img-badge">
+                        <span class="badge-num">3</span>
+                        <span class="badge-text">Michelin<br />Stars</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3D SCENE SECTION ===== -->
+    <section class="threed-section" id="experience">
+        <div class="threed-bg">
+            <canvas id="scene3d"></canvas>
+        </div>
+        <div class="threed-content container">
+            <p class="section-label light">Immersive Experience</p>
+            <h2 class="section-title light">A Visual Feast<br /><em>Before the First Bite</em></h2>
+            <p class="threed-desc">Our ambiance is as carefully curated as our menu. Every element — from the floating
+                candlelight to the warm amber wood — is designed to set the perfect stage for an unforgettable evening.
+            </p>
+            <div class="threed-features">
+                <div class="feat-card">
+                    <div class="feat-icon">🕯️</div>
+                    <h4>Candlelit Ambiance</h4>
+                    <p>Soft, warm lighting that creates the perfect intimate atmosphere.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🎵</div>
+                    <h4>Live Jazz Fridays</h4>
+                    <p>Enjoy live jazz performance every Friday and Saturday evening.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🍷</div>
+                    <h4>Premium Wine Cellar</h4>
+                    <p>Over 500 curated labels from the world's finest wine regions.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">👨‍🍳</div>
+                    <h4>Chef's Table</h4>
+                    <p>An exclusive 6-seat table for a bespoke tasting experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <p class="section-label">Culinary Masterpieces</p>
+            <h2 class="section-title">Our Signature <em>Menu</em></h2>
+            <p class="menu-intro">Every dish is crafted with precision, passion, and the finest ingredients sourced
+                globally and locally.</p>
+
+            <!-- Menu Filter Tabs -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="starters">Starters</button>
+                <button class="tab-btn" data-filter="mains">Mains</button>
+                <button class="tab-btn" data-filter="pasta">Pasta</button>
+                <button class="tab-btn" data-filter="desserts">Desserts</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menuGrid">
+
+                <!-- Starters -->
+                <div class="menu-card" data-category="starters">
+                    <div class="card-img-wrap">
+                        <img src="salmon.png" alt="Seared Salmon Starter" class="card-img" loading="lazy" />
+                        <div class="card-badge">Starter</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Pan Seared Salmon" data-price="18">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Pan Seared Salmon</h3>
+                            <span class="card-price">$18</span>
+                        </div>
+                        <p class="card-desc">Delicately seared Norwegian salmon with lemon butter, asparagus tips and
+                            herb oil.</p>
+                        <div class="card-tags"><span class="tag">🐟 Seafood</span><span class="tag">⭐ Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="starters">
+                    <div class="card-img-wrap">
+                        <img src="burger.png" alt="Gourmet Burger" class="card-img" loading="lazy" />
+                        <div class="card-badge">Starter</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Wagyu Slider Trio" data-price="22">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Wagyu Slider Trio</h3>
+                            <span class="card-price">$22</span>
+                        </div>
+                        <p class="card-desc">Three miniature wagyu beef sliders with truffle aioli, aged cheddar and
+                            caramelized onion.</p>
+                        <div class="card-tags"><span class="tag">🥩 Beef</span><span class="tag">🔥 Chef's Pick</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mains -->
+                <div class="menu-card" data-category="mains">
+                    <div class="card-img-wrap">
+                        <img src="steak.png" alt="Ribeye Steak" class="card-img" loading="lazy" />
+                        <div class="card-badge new-badge">Mains</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Prime Ribeye Steak" data-price="65">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Prime Ribeye Steak</h3>
+                            <span class="card-price">$65</span>
+                        </div>
+                        <p class="card-desc">300g grain-fed ribeye, garlic herb butter, roasted seasonal vegetables and
+                            truffle jus.</p>
+                        <div class="card-tags"><span class="tag">🥩 Signature</span><span class="tag">⭐ Award
+                                Winner</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="mains">
+                    <div class="card-img-wrap">
+                        <img src="pizza.png" alt="Wood-Fired Pizza" class="card-img" loading="lazy" />
+                        <div class="card-badge">Mains</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Wood-Fired Margherita" data-price="28">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Wood-Fired Margherita</h3>
+                            <span class="card-price">$28</span>
+                        </div>
+                        <p class="card-desc">Classic Neapolitan pizza with San Marzano tomatoes, fresh buffalo
+                            mozzarella and basil.</p>
+                        <div class="card-tags"><span class="tag">🍕 Pizza</span><span class="tag">🌿 Vegetarian</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasta -->
+                <div class="menu-card" data-category="pasta">
+                    <div class="card-img-wrap">
+                        <img src="pasta.png" alt="Carbonara Pasta" class="card-img" loading="lazy" />
+                        <div class="card-badge">Pasta</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Truffle Carbonara" data-price="32">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Truffle Carbonara</h3>
+                            <span class="card-price">$32</span>
+                        </div>
+                        <p class="card-desc">Silky egg-yolk carbonara with black truffle, Pecorino Romano and hand-cut
+                            guanciale.</p>
+                        <div class="card-tags"><span class="tag">🍝 Pasta</span><span class="tag">🔥 Chef's Pick</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="pasta">
+                    <div class="card-img-wrap">
+                        <img src="salmon.png" alt="Lobster Linguini" class="card-img" loading="lazy" />
+                        <div class="card-badge">Pasta</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Lobster Linguini" data-price="45">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Lobster Linguini</h3>
+                            <span class="card-price">$45</span>
+                        </div>
+                        <p class="card-desc">House-made linguini with fresh lobster, cherry tomatoes, saffron cream and
+                            chilli flakes.</p>
+                        <div class="card-tags"><span class="tag">🦞 Seafood</span><span class="tag">⭐ Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-card" data-category="desserts">
+                    <div class="card-img-wrap">
+                        <img src="dessert.png" alt="Chocolate Lava Cake" class="card-img" loading="lazy" />
+                        <div class="card-badge">Dessert</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Chocolate Lava Cake" data-price="16">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Chocolate Lava Cake</h3>
+                            <span class="card-price">$16</span>
+                        </div>
+                        <p class="card-desc">Warm 72% Valrhona chocolate fondant with vanilla bean ice cream and
+                            raspberry coulis.</p>
+                        <div class="card-tags"><span class="tag">🍫 Dessert</span><span class="tag">⭐ Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-category="desserts">
+                    <div class="card-img-wrap">
+                        <img src="dessert.png" alt="Crème Brûlée" class="card-img" loading="lazy" />
+                        <div class="card-badge">Dessert</div>
+                        <div class="card-overlay">
+                            <button class="btn-add-cart" data-name="Classic Crème Brûlée" data-price="14">+ Add to
+                                Order</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Classic Crème Brûlée</h3>
+                            <span class="card-price">$14</span>
+                        </div>
+                        <p class="card-desc">Silky vanilla custard with a perfectly caramelized sugar crust, served
+                            tableside.</p>
+                        <div class="card-tags"><span class="tag">🍮 Classic</span><span class="tag">🔥 Flambéed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <div class="cart-empty" id="cartEmpty">
+                <span>🍽️</span>
+                <p>Your order is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0</span>
+            </div>
+            <div class="cart-total">
+                <span>Service (10%)</span>
+                <span id="cartService">$0</span>
+            </div>
+            <div class="cart-total cart-grand">
+                <span>Total</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn-primary btn-full" id="checkoutBtn">Proceed to Payment</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Floating Button -->
+    <button class="cart-fab" id="cartFab" aria-label="View Cart">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- ===== PAYMENT MODAL ===== -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-box">
+            <button class="modal-close" id="paymentClose">✕</button>
+            <h2 class="modal-title">Complete Payment</h2>
+
+            <!-- Progress Steps -->
+            <div class="pay-steps">
+                <div class="pay-step active" id="step1Dot"><span>1</span>Details</div>
+                <div class="pay-step-line"></div>
+                <div class="pay-step" id="step2Dot"><span>2</span>Payment</div>
+                <div class="pay-step-line"></div>
+                <div class="pay-step" id="step3Dot"><span>3</span>Confirm</div>
+            </div>
+
+            <!-- Step 1: Contact Details -->
+            <div class="pay-step-content" id="payStep1">
+                <h3>Your Details</h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="payName" placeholder="John Doe" />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="payEmail" placeholder="john@email.com" />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="payPhone" placeholder="+1 555 000 0000" />
+                </div>
+                <div class="form-group">
+                    <label>Table / Dining Preference</label>
+                    <select id="payTable">
+                        <option value="">Select preference</option>
+                        <option>Dine-In – Window Seat</option>
+                        <option>Dine-In – Main Hall</option>
+                        <option>Chef's Table (Premium)</option>
+                        <option>Private Dining Room</option>
+                        <option>Takeaway</option>
+                    </select>
+                </div>
+                <button class="btn-primary btn-full" id="payNext1">Continue →</button>
+            </div>
+
+            <!-- Step 2: Payment -->
+            <div class="pay-step-content hidden" id="payStep2">
+                <h3>Payment Method</h3>
+                <div class="pay-methods">
+                    <button class="pay-method-btn active" id="methodCard" onclick="selectPayMethod('card')">💳 Credit /
+                        Debit Card</button>
+                    <button class="pay-method-btn" id="methodUPI" onclick="selectPayMethod('upi')">📱 UPI /
+                        PhonePe</button>
+                    <button class="pay-method-btn" id="methodPaypal" onclick="selectPayMethod('paypal')">🅿️
+                        PayPal</button>
+                </div>
+
+                <!-- Card Form -->
+                <div id="cardForm">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNum" placeholder="4242 4242 4242 4242" maxlength="19" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="cardExp" placeholder="MM / YY" maxlength="7" />
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" id="cardCvv" placeholder="•••" maxlength="3" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Name on Card</label>
+                        <input type="text" id="cardName" placeholder="John Doe" />
+                    </div>
+                </div>
+
+                <!-- UPI Form -->
+                <div id="upiForm" class="hidden">
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" id="upiId" placeholder="yourname@upi" />
+                    </div>
+                    <div class="upi-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/200px-Paytm_Logo_%28standalone%29.svg.png"
+                            alt="Paytm" style="height:28px;filter:brightness(0)invert(1);" />
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/200px-Google_Pay_Logo.svg.png"
+                            alt="Google Pay" style="height:28px;filter:brightness(0)invert(1);" />
+                    </div>
+                </div>
+
+                <!-- PayPal Form -->
+                <div id="paypalForm" class="hidden">
+                    <div class="form-group">
+                        <label>PayPal Email</label>
+                        <input type="email" id="paypalEmail" placeholder="paypal@email.com" />
+                    </div>
+                    <p style="color:#aaa;font-size:0.85rem;margin-top:8px;">You'll be redirected to PayPal to complete
+                        your payment securely.</p>
+                </div>
+
+                <div class="order-summary-mini" id="orderSummaryMini"></div>
+
+                <div style="display:flex;gap:12px;">
+                    <button class="btn-outline btn-full" onclick="goToStep(1)">← Back</button>
+                    <button class="btn-primary btn-full" id="payNext2">Pay Now</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div class="pay-step-content hidden" id="payStep3">
+                <div class="confirmation-anim">
+                    <div class="checkmark-circle">
+                        <svg viewBox="0 0 52 52">
+                            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+                            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                        </svg>
+                    </div>
+                    <h3>Order Confirmed! 🎉</h3>
+                    <p>Thank you! Your order has been placed successfully. Our team will prepare your meal and confirm
+                        via email.</p>
+                    <div class="conf-order-id">Order #<span id="confOrderId"></span></div>
+                    <div class="conf-detail" id="confDetail"></div>
+                    <button class="btn-primary" onclick="closePaymentModal()" style="margin-top:24px;">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RESERVATION SECTION ===== -->
+    <section class="reservation-section" id="reservation">
+        <div class="container">
+            <p class="section-label">Reserve Your Evening</p>
+            <h2 class="section-title">Make a <em>Reservation</em></h2>
+            <form class="reservation-form" id="reservationForm">
+                <div class="res-form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="resName" placeholder="Your Name" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="resEmail" placeholder="Your Email" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="resDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <select id="resTime" required>
+                            <option value="">Select Time</option>
+                            <option>12:00 PM</option>
+                            <option>12:30 PM</option>
+                            <option>1:00 PM</option>
+                            <option>1:30 PM</option>
+                            <option>2:00 PM</option>
+                            <option>7:00 PM</option>
+                            <option>7:30 PM</option>
+                            <option>8:00 PM</option>
+                            <option>8:30 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Guests</label>
+                        <select id="resGuests" required>
+                            <option value="">Select Guests</option>
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4 Guests</option>
+                            <option>5 Guests</option>
+                            <option>6+ Guests (Group)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Special Requests</label>
+                        <input type="text" id="resRequests" placeholder="Allergies, Anniversaries, etc." />
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-res-submit">Confirm Reservation ✦</button>
+            </form>
+            <div class="res-success" id="resSuccess">
+                <span>✅</span> Reservation confirmed! We look forward to welcoming you.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+        <div class="container">
+            <p class="section-label">Guest Reviews</p>
+            <h2 class="section-title">What Our Guests <em>Say</em></h2>
+            <div class="testimonial-track" id="testimonialTrack">
+                <div class="testimonial-slide">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-quote">"An absolutely spectacular evening. The ribeye steak was the best I've ever
+                        had — and the service was impeccable. Lumière sets the gold standard for fine dining."</p>
+                    <div class="testi-author"><img src="https://i.pravatar.cc/60?img=11" alt="Sarah" />
+                        <div><strong>Sarah Mitchell</strong><span>Food Critic, NY Times</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-quote">"We celebrated our anniversary here and couldn't have chosen better. The
+                        chef's table experience is unforgettable. The truffle carbonara is pure heaven."</p>
+                    <div class="testi-author"><img src="https://i.pravatar.cc/60?img=17" alt="James" />
+                        <div><strong>James & Priya Rosen</strong><span>Anniversary Dinner</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-quote">"The chocolate lava cake alone is worth a visit. But honestly, every single
+                        dish was perfection. The ambiance, the live jazz — honestly, a dream."</p>
+                    <div class="testi-author"><img src="https://i.pravatar.cc/60?img=23" alt="Emma" />
+                        <div><strong>Emma Johnson</strong><span>Food Blogger</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testi-stars">★★★★★</div>
+                    <p class="testi-quote">"The sommelier perfectly paired every course with a stunning wine. The
+                        lobster linguini was phenomenal. Can't wait to come back for the tasting menu."</p>
+                    <div class="testi-author"><img src="https://i.pravatar.cc/60?img=33" alt="David" />
+                        <div><strong>David Chen</strong><span>Wine Enthusiast</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-dots" id="testiDots"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <p class="section-label">Find Us</p>
+            <h2 class="section-title">Get in <em>Touch</em></h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Address</strong>
+                            <p>42 Gourmet Lane, Manhattan,<br />New York, NY 10001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Reservations</strong>
+                            <p>+1 (212) 555-LUMIERE</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong>
+                            <p>hello@lumiere-restaurant.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <strong>Hours</strong>
+                            <p>Mon–Thu: 12pm – 10pm<br />Fri–Sun: 12pm – 11pm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215573291865!2d-73.98784092426735!3d40.75797797138992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1700000000000"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Restaurant Location"
+                        style="width:100%;height:100%;border:none;border-radius:12px;filter:grayscale(1) invert(0.85)brightness(0.6);"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">Lumière</span></div>
+                <p>A sanctuary of fine dining<br />in the heart of New York.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Instagram">📸</a>
+                    <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                    <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                    <a href="#" class="social-link" aria-label="TripAdvisor">🌐</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#reservation">Reservations</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <a href="#">42 Gourmet Lane, NY</a>
+                <a href="#">+1 (212) 555-LUMIERE</a>
+                <a href="#">hello@lumiere.com</a>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Get exclusive offers and menu updates.</p>
+                <div class="newsletter-form">
+                    <input type="email" id="newsEmail" placeholder="Your email" />
+                    <button id="newsBtn">→</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Lumière Fine Dining. All rights reserved. | Crafted with Rahul Sharma</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
